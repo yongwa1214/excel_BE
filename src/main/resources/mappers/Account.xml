@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.green.exceltest.application.UserMapper">
+
+    <!-- 유저 생성   -->
+    <insert id="save">
+        INSERT INTO user
+        SET user_role = #{userRole},
+        login_id = #{loginId},
+        password = #{password},
+        user_name = #{userName},
+        birth_date = #{birthDate},
+        gender = #{gender},
+        address = #{address},
+        email = #{email},
+        phone = #{phone},
+        add_detail = #{addDetail}
+    </insert>
+
+
+
+    <!-- 학생 학번 max값   -->
+    <select id="find">
+        SELECT MAX(CAST(login_id AS UNSIGNED))
+        FROM user
+        WHERE user_role = #{userRole}
+    </select>
+
+
+</mapper>
+
